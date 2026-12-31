@@ -5,6 +5,7 @@ __pycache__
 *.pyc
 .DS_Store
 .env
+credentials.local.txt
 db.sqlite3
 staticfiles
 deploy

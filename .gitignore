@@ -1,5 +1,6 @@
 .env
 deploy/.env
+credentials.local.txt
 __pycache__/
 *.pyc
 .DS_Store

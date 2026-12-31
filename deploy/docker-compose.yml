@@ -2,7 +2,7 @@ name: portfolio
 
 services:
   web:
-    image: ${WEB_IMAGE:-ghcr.io/jrakhmonaliev/portfolio:latest}
+    image: ${WEB_IMAGE:-ghcr.io/jrakhmonaliev/portfolio-website:latest}
     restart: unless-stopped
     env_file: [.env]
     volumes:
