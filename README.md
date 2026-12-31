@@ -2,6 +2,8 @@
 
 Personal portfolio and Markdown blog built with Django, Tailwind CSS, Docker, Caddy, Terraform (Azure), and GitHub Actions.
 
+**Live:** [https://java-rakhmonaliev.uz](https://java-rakhmonaliev.uz)
+
 ## Features
 
 - Portfolio overview covering projects, experience, skills, education, certifications, and contact links

@@ -5,24 +5,29 @@
 
 {% block content %}
 
-<article class="py-16">
-
-  <a href="{% url 'blog_list' %}" class="text-sm text-muted hover:text-white transition-colors mb-10 inline-block">
-    &larr; All posts
+<article class="page-enter mt-12 sm:mt-20 max-w-2xl">
+  <a href="{% url 'blog_list' %}" aria-label="Back to blog"
+     class="mb-8 inline-flex size-10 items-center justify-center rounded-full bg-surface text-muted-fg shadow-md shadow-black/5 ring-1 ring-[var(--border)] transition hover:text-fg">
+    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+    </svg>
   </a>
 
-  <header class="mb-10">
-    <p class="text-sm text-faint mb-3">{{ post.published_at|date:"F j, Y" }}</p>
-    <h1 class="text-3xl sm:text-4xl font-medium tracking-tight text-white leading-snug mb-3">
+  <header>
+    <time datetime="{{ post.published_at|date:'Y-m-d' }}"
+          class="flex items-center text-sm text-muted-fg">
+      <span class="mr-3 h-4 w-0.5 rounded-full bg-[var(--border)]"></span>
+      {{ post.published_at|date:"F j, Y" }}
+    </time>
+    <h1 class="mt-5 text-3xl font-semibold tracking-tight text-fg sm:text-4xl leading-snug">
       {{ post.title }}
     </h1>
-    <p class="text-base text-muted">{{ post.excerpt }}</p>
+    <p class="mt-4 text-base leading-7 text-muted-fg">{{ post.excerpt }}</p>
   </header>
 
-  <div class="prose-dark border-t border-subtle pt-8">
+  <div class="prose-article mt-10 border-t border-hairline pt-8">
     {{ post.body_as_html|safe }}
   </div>
-
 </article>
 
 {% endblock %}

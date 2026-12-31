@@ -12,6 +12,21 @@ class PortfolioViewsTests(TestCase):
         self.assertContains(response, "Javokhirbek")
         self.assertContains(response, "Wunderkind Exam Platform")
 
+    def test_projects_page_renders_all_projects(self):
+        response = self.client.get("/projects/")
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Wunderkind Exam Platform")
+        self.assertContains(response, "Tayyib.io")
+        self.assertContains(response, "HR Bot")
+        self.assertContains(response, "Exam Bot")
+        self.assertContains(response, "ExamCook")
+
+    def test_about_page_renders(self):
+        response = self.client.get("/about/")
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Ipoteka-Bank")
+        self.assertContains(response, "Westminster International University")
+
     def test_blog_list_renders(self):
         response = self.client.get("/blog/")
         self.assertEqual(response.status_code, 200)

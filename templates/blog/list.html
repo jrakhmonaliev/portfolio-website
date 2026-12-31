@@ -4,34 +4,52 @@
 
 {% block content %}
 
-<section class="py-20">
-  <h1 class="text-4xl sm:text-5xl font-medium tracking-tight text-white mb-4">Blog</h1>
-  <p class="text-base sm:text-lg text-muted leading-relaxed max-w-2xl">
-    Notes on cloud infrastructure, backend engineering, and shipping software in production.
-  </p>
-</section>
+<section class="page-enter mt-12 sm:mt-20">
+  <header class="max-w-2xl">
+    <h1 class="text-4xl font-semibold tracking-tight text-fg sm:text-5xl">
+      Writing on infrastructure, backend, and shipping software.
+    </h1>
+    <p class="mt-6 text-base leading-7 text-muted-fg">
+      Notes and lessons learned from deploying cloud systems, building web products, and operating production workloads.
+    </p>
+  </header>
 
-<section class="border-t border-subtle">
-  {% if posts %}
-    <div class="divide-y divide-white/5">
-      {% for post in posts %}
-        <a href="{% url 'blog_detail' post.slug %}"
-           class="flex justify-between items-start gap-6 py-6 group no-underline">
-          <div>
-            <p class="text-base sm:text-lg font-medium text-white group-hover:text-white/80 transition-colors mb-1.5">
-              {{ post.title }}
-            </p>
-            <p class="text-sm text-muted leading-relaxed">{{ post.excerpt }}</p>
-          </div>
-          <p class="text-sm text-faint whitespace-nowrap shrink-0 pt-0.5">
-            {{ post.published_at|date:"M j, Y" }}
-          </p>
-        </a>
-      {% endfor %}
-    </div>
-  {% else %}
-    <p class="text-base text-muted py-12 text-center">First post coming soon.</p>
-  {% endif %}
+  <div class="mt-16 md:border-l md:border-hairline md:pl-8">
+    {% if posts %}
+      <div class="flex max-w-3xl flex-col space-y-14">
+        {% for post in posts %}
+          <article class="md:grid md:grid-cols-4 md:items-baseline">
+            <time datetime="{{ post.published_at|date:'Y-m-d' }}"
+                  class="hidden md:block text-sm text-muted-fg">
+              {{ post.published_at|date:"F j, Y" }}
+            </time>
+            <div class="content-card group md:col-span-3">
+              <div class="content-card-bg halo-surface"></div>
+              <time datetime="{{ post.published_at|date:'Y-m-d' }}"
+                    class="relative z-10 mb-2 text-xs text-muted-fg md:hidden">
+                {{ post.published_at|date:"F j, Y" }}
+              </time>
+              <h2 class="relative z-10 text-base font-semibold tracking-tight text-fg">
+                <a href="{% url 'blog_detail' post.slug %}">
+                  <span class="absolute -inset-x-5 -inset-y-4 z-20 rounded-2xl"></span>
+                  <span>{{ post.title }}</span>
+                </a>
+              </h2>
+              <p class="relative z-10 mt-2 text-sm leading-6 text-muted-fg">
+                {{ post.excerpt }}
+              </p>
+              <div class="relative z-10 mt-3.5 flex items-center text-sm font-medium text-[var(--accent)]">
+                Read article
+                <svg class="ml-1 size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></svg>
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-sm text-muted-fg py-8">No published posts yet.</p>
+    {% endif %}
+  </div>
 </section>
 
 {% endblock %}
