@@ -1,0 +1,7 @@
+subscription_id     = "your-azure-subscription-id"
+project_name        = "portfolio"
+location            = "denmarkeast"
+vm_size             = "Standard_B1s"
+admin_username      = "azureuser"
+ssh_public_key_path = "~/.ssh/id_ed25519.pub"
+domain_name         = "java-rakhmonaliev.uz"
