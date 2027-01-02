@@ -35,14 +35,14 @@
 
   <style>
     :root {
-      --bg: #ffffff;
-      --fg: #18181b;
+      --bg: #f5f5f7;
+      --fg: #1d1d1f;
       --card: #ffffff;
-      --muted: #f4f4f5;
-      --muted-fg: #71717a;
-      --accent: #2563eb;
-      --border: #e4e4e7;
-      --halo: rgba(37, 99, 235, 0.08);
+      --muted: #ebebef;
+      --muted-fg: #6e6e73;
+      --accent: #0066cc;
+      --border: rgba(0, 0, 0, 0.10);
+      --halo: rgba(0, 102, 204, 0.08);
     }
 
     html.dark {
@@ -88,6 +88,104 @@
       color: var(--fg);
     }
 
+    .liquid-glass,
+    .liquid-glass-circle {
+      position: relative;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.52) 0%,
+        rgba(255, 255, 255, 0.14) 48%,
+        rgba(235, 240, 250, 0.24) 100%
+      );
+      border: 1px solid rgba(15, 23, 42, 0.11);
+      box-shadow:
+        0 10px 30px rgba(15, 23, 42, 0.10),
+        0 2px 6px rgba(15, 23, 42, 0.06),
+        inset 0 2px 1px rgba(255, 255, 255, 0.96),
+        inset 0 -2px 3px rgba(15, 23, 42, 0.09),
+        inset 1.5px 0 2px rgba(255, 255, 255, 0.7),
+        inset -1.5px 0 2px rgba(96, 165, 250, 0.18);
+      -webkit-backdrop-filter: blur(3.5px) saturate(210%) contrast(1.06);
+      backdrop-filter: blur(3.5px) saturate(210%) contrast(1.06);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    html.dark .liquid-glass,
+    html.dark .liquid-glass-circle {
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.16) 0%,
+        rgba(20, 20, 26, 0.18) 48%,
+        rgba(255, 255, 255, 0.07) 100%
+      );
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.55),
+        0 2px 8px rgba(0, 0, 0, 0.32),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.50),
+        inset 0 -1.5px 2px rgba(255, 255, 255, 0.16),
+        inset 1.5px 0 2px rgba(255, 255, 255, 0.18),
+        inset -1.5px 0 2px rgba(96, 165, 250, 0.20);
+      -webkit-backdrop-filter: blur(3.5px) saturate(210%) brightness(1.08);
+      backdrop-filter: blur(3.5px) saturate(210%) brightness(1.08);
+    }
+
+    html.supports-refraction .liquid-glass,
+    html.supports-refraction .liquid-glass-circle {
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.56) 0%,
+        rgba(255, 255, 255, 0.34) 55%,
+        rgba(244, 246, 252, 0.46) 100%
+      );
+    }
+
+    html.dark.supports-refraction .liquid-glass,
+    html.dark.supports-refraction .liquid-glass-circle {
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(18, 18, 22, 0.34) 55%,
+        rgba(255, 255, 255, 0.08) 100%
+      );
+    }
+
+    .liquid-glass::after,
+    .liquid-glass-circle::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(
+        160px circle at var(--x, 50%) var(--y, 0%),
+        rgba(255, 255, 255, 0.28),
+        transparent 68%
+      );
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .liquid-glass:hover::after,
+    .liquid-glass-circle:hover::after {
+      opacity: 1;
+    }
+
+    .liquid-glass-active {
+      background: rgba(15, 23, 42, 0.08);
+      box-shadow:
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.75),
+        inset 0 -0.5px 0.5px rgba(15, 23, 42, 0.06),
+        0 1px 2px rgba(15, 23, 42, 0.06);
+    }
+
+    html.dark .liquid-glass-active {
+      background: rgba(255, 255, 255, 0.14);
+      box-shadow:
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.28),
+        0 1px 6px rgba(0, 0, 0, 0.3);
+    }
+
     .halo-surface {
       position: relative;
       overflow: hidden;
@@ -131,18 +229,76 @@
       font-size: 12px;
       line-height: 1.2;
       color: var(--muted-fg);
-      background-color: var(--muted);
-      border: 1px solid var(--border);
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(235, 238, 246, 0.45) 100%
+      );
+      border: 1px solid rgba(15, 23, 42, 0.10);
+      box-shadow:
+        0 2px 6px rgba(15, 23, 42, 0.05),
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.92),
+        inset 0 -1px 1px rgba(15, 23, 42, 0.05);
       border-radius: 9999px;
-      padding: 4px 10px;
+      padding: 4.5px 11px;
       display: inline-flex;
       align-items: center;
-      transition: color 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.18s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.18s ease;
+    }
+    html.dark .tech-pill {
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.11) 0%,
+        rgba(255, 255, 255, 0.04) 100%
+      );
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 3px 10px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.24),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.05);
     }
     .content-card:hover .tech-pill,
     .tech-pill:hover {
       color: var(--fg);
-      border-color: color-mix(in srgb, var(--fg) 20%, transparent);
+      transform: translateY(-1px);
+      border-color: color-mix(in srgb, var(--fg) 24%, transparent);
+    }
+
+    .glass-btn {
+      position: relative;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.78) 0%,
+        rgba(232, 236, 245, 0.52) 100%
+      );
+      border: 1px solid rgba(15, 23, 42, 0.13);
+      box-shadow:
+        0 6px 18px rgba(15, 23, 42, 0.09),
+        0 1px 3px rgba(15, 23, 42, 0.06),
+        inset 0 1.5px 0.5px rgba(255, 255, 255, 0.96),
+        inset 0 -1.5px 1.5px rgba(15, 23, 42, 0.07);
+      -webkit-backdrop-filter: blur(8px) saturate(180%);
+      backdrop-filter: blur(8px) saturate(180%);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    html.dark .glass-btn {
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.16) 0%,
+        rgba(255, 255, 255, 0.06) 100%
+      );
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.42),
+        inset 0 1.5px 0.5px rgba(255, 255, 255, 0.38),
+        inset 0 -1.5px 1.5px rgba(255, 255, 255, 0.10);
+    }
+    .glass-btn:hover {
+      transform: translateY(-1.5px);
+      border-color: color-mix(in srgb, var(--fg) 30%, transparent);
+    }
+    .glass-btn:active {
+      transform: translateY(0);
     }
 
     @keyframes pageEnter {
@@ -168,54 +324,49 @@
 </head>
 <body class="flex min-h-full flex-col">
 
+  <svg id="lgSvgDefs" width="0" height="0" style="position:fixed;top:0;left:0;width:0;height:0;overflow:hidden;pointer-events:none" aria-hidden="true">
+    <defs id="lgDefs"></defs>
+  </svg>
+
   <header class="sticky top-0 z-50 pt-5 pb-3">
     <div class="mx-auto w-full max-w-7xl px-4 sm:px-8 lg:px-12">
       <div class="mx-auto flex max-w-5xl items-center gap-4">
 
         <div class="flex flex-1">
-          <a href="{% url 'home' %}" aria-label="{{ t.nav_home }}"
-             class="group flex size-10 items-center justify-center rounded-xl bg-surface/90 p-0.5 shadow-lg shadow-black/5 ring-1 ring-[var(--border)] backdrop-blur-md transition hover:scale-105">
-            <img src="/static/logo.svg" alt="{{ t.site_name }}" class="size-9 rounded-[10px]" />
+          <a href="{% url 'home' %}" id="navLogo" aria-label="{{ t.nav_home }}"
+             class="liquid-glass halo-surface group flex size-10 items-center justify-center rounded-xl transition duration-200 hover:scale-105 {% if request.resolver_match.url_name == 'home' %}opacity-0 scale-90 pointer-events-none{% endif %}">
+            <svg class="relative z-10 size-6 text-fg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M35.5 16v21.5c0 5.1-3.9 8.8-8.8 8.8-3 0-5.6-1.35-7.1-3.5" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="44" cy="44" r="3.4" fill="currentColor" fill-opacity="0.9"/>
+            </svg>
           </a>
         </div>
 
         <nav class="hidden md:block">
-          <div class="halo-surface rounded-full bg-surface/90 px-3 shadow-lg shadow-black/5 ring-1 ring-[var(--border)] backdrop-blur-md">
-            <ul class="relative z-10 flex items-center text-sm font-medium whitespace-nowrap">
+          <div class="liquid-glass halo-surface rounded-full px-2 py-1">
+            <ul class="relative z-10 flex items-center gap-0.5 text-sm font-medium whitespace-nowrap">
               <li>
                 <a href="{% url 'home' %}"
-                   class="relative block px-3.5 py-2 transition {% if request.resolver_match.url_name == 'home' %}text-[var(--accent)]{% else %}text-fg hover:text-[var(--accent)]{% endif %}">
+                   class="relative block rounded-full px-3.5 py-1.5 transition {% if request.resolver_match.url_name == 'home' %}liquid-glass-active text-fg{% else %}text-fg/80 hover:text-fg{% endif %}">
                   {{ t.nav_home }}
-                  {% if request.resolver_match.url_name == 'home' %}
-                    <span class="absolute inset-x-1.5 -bottom-px h-px bg-gradient-to-r from-transparent via-[var(--accent)] to-transparent"></span>
-                  {% endif %}
                 </a>
               </li>
               <li>
                 <a href="{% url 'about' %}"
-                   class="relative block px-3.5 py-2 transition {% if request.resolver_match.url_name == 'about' %}text-[var(--accent)]{% else %}text-fg hover:text-[var(--accent)]{% endif %}">
+                   class="relative block rounded-full px-3.5 py-1.5 transition {% if request.resolver_match.url_name == 'about' %}liquid-glass-active text-fg{% else %}text-fg/80 hover:text-fg{% endif %}">
                   {{ t.nav_about }}
-                  {% if request.resolver_match.url_name == 'about' %}
-                    <span class="absolute inset-x-1.5 -bottom-px h-px bg-gradient-to-r from-transparent via-[var(--accent)] to-transparent"></span>
-                  {% endif %}
                 </a>
               </li>
               <li>
                 <a href="{% url 'projects' %}"
-                   class="relative block px-3.5 py-2 transition {% if request.resolver_match.url_name == 'projects' %}text-[var(--accent)]{% else %}text-fg hover:text-[var(--accent)]{% endif %}">
+                   class="relative block rounded-full px-3.5 py-1.5 transition {% if request.resolver_match.url_name == 'projects' %}liquid-glass-active text-fg{% else %}text-fg/80 hover:text-fg{% endif %}">
                   {{ t.nav_projects }}
-                  {% if request.resolver_match.url_name == 'projects' %}
-                    <span class="absolute inset-x-1.5 -bottom-px h-px bg-gradient-to-r from-transparent via-[var(--accent)] to-transparent"></span>
-                  {% endif %}
                 </a>
               </li>
               <li>
                 <a href="{% url 'blog_list' %}"
-                   class="relative block px-3.5 py-2 transition {% if request.resolver_match.url_name == 'blog_list' or request.resolver_match.url_name == 'blog_detail' %}text-[var(--accent)]{% else %}text-fg hover:text-[var(--accent)]{% endif %}">
+                   class="relative block rounded-full px-3.5 py-1.5 transition {% if request.resolver_match.url_name == 'blog_list' or request.resolver_match.url_name == 'blog_detail' %}liquid-glass-active text-fg{% else %}text-fg/80 hover:text-fg{% endif %}">
                   {{ t.nav_blog }}
-                  {% if request.resolver_match.url_name == 'blog_list' or request.resolver_match.url_name == 'blog_detail' %}
-                    <span class="absolute inset-x-1.5 -bottom-px h-px bg-gradient-to-r from-transparent via-[var(--accent)] to-transparent"></span>
-                  {% endif %}
                 </a>
               </li>
             </ul>
@@ -223,30 +374,30 @@
         </nav>
 
         <div class="flex flex-1 items-center justify-end gap-2.5">
-          <div class="hidden sm:inline-flex items-center rounded-full bg-surface/90 p-1 shadow-lg shadow-black/5 ring-1 ring-[var(--border)] backdrop-blur-md" role="group" aria-label="Language">
+          <div class="liquid-glass halo-surface hidden sm:inline-flex items-center rounded-full p-1" role="group" aria-label="Language">
             {% for code in supported_languages %}
               <a href="{% url 'set_language' code %}?next={{ request.path|urlencode }}"
-                 class="rounded-full px-2.5 py-1 text-xs font-medium uppercase tracking-wide transition {% if lang == code %}bg-soft text-[var(--accent)] ring-1 ring-[var(--border)]{% else %}text-muted-fg hover:text-fg{% endif %}">
+                 class="relative z-10 rounded-full px-2.5 py-1 text-xs font-medium uppercase tracking-wide transition {% if lang == code %}liquid-glass-active text-fg{% else %}text-muted-fg hover:text-fg{% endif %}">
                 {{ code }}
               </a>
             {% endfor %}
           </div>
 
           <button type="button" id="mobileMenuBtn" aria-label="{{ t.nav_menu }}"
-                  class="flex items-center gap-2 rounded-full bg-surface/90 px-4 py-2 text-sm font-medium text-fg shadow-lg shadow-black/5 ring-1 ring-[var(--border)] backdrop-blur-md md:hidden">
-            <span>{{ t.nav_menu }}</span>
-            <svg class="size-3.5 text-muted-fg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  class="liquid-glass halo-surface flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-fg md:hidden">
+            <span class="relative z-10">{{ t.nav_menu }}</span>
+            <svg class="relative z-10 size-3.5 text-muted-fg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
             </svg>
           </button>
 
           <button type="button" id="themeToggle" aria-label="Toggle theme"
-                  class="halo-surface group flex size-10 items-center justify-center rounded-full bg-surface/90 shadow-lg shadow-black/5 ring-1 ring-[var(--border)] backdrop-blur-md transition hover:scale-105">
-            <svg id="iconSun" class="hidden size-5 text-muted-fg transition group-hover:text-fg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                  class="liquid-glass-circle halo-surface group flex size-10 items-center justify-center rounded-full transition hover:scale-105">
+            <svg id="iconSun" class="relative z-10 hidden size-5 text-fg/80 transition group-hover:text-fg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
               <circle cx="12" cy="12" r="4"/>
               <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
             </svg>
-            <svg id="iconMoon" class="size-5 text-[var(--accent)] transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <svg id="iconMoon" class="relative z-10 size-5 text-[var(--accent)] transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/>
             </svg>
           </button>
@@ -257,8 +408,8 @@
   </header>
 
   <div id="mobileMenuModal" class="fixed inset-0 z-50 hidden md:hidden">
-    <div id="mobileMenuBackdrop" class="fixed inset-0 bg-black/50 backdrop-blur-sm"></div>
-    <div class="fixed inset-x-4 top-6 z-50 rounded-3xl bg-surface p-7 shadow-2xl ring-1 ring-[var(--border)]">
+    <div id="mobileMenuBackdrop" class="fixed inset-0 bg-black/45 backdrop-blur-sm"></div>
+    <div class="liquid-glass fixed inset-x-4 top-6 z-50 rounded-3xl p-7">
       <div class="flex items-center justify-between">
         <span class="text-sm font-medium text-muted-fg">{{ t.nav_navigation }}</span>
         <button type="button" id="mobileMenuClose" aria-label="Close" class="p-1 text-muted-fg hover:text-fg">
@@ -343,13 +494,174 @@
       backdrop.addEventListener('click', closeMenu);
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
 
-      document.querySelectorAll('.halo-surface').forEach((el) => {
+      document.querySelectorAll('.halo-surface, .liquid-glass, .liquid-glass-circle').forEach((el) => {
         el.addEventListener('pointermove', (e) => {
           const rect = el.getBoundingClientRect();
           el.style.setProperty('--x', (e.clientX - rect.left) + 'px');
           el.style.setProperty('--y', (e.clientY - rect.top) + 'px');
         });
       });
+
+      function buildRefractionMap(width, height, radius, bezel) {
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        const img = ctx.createImageData(width, height);
+        const data = img.data;
+        const r = Math.min(radius, width / 2, height / 2);
+        const halfW = width / 2;
+        const halfH = height / 2;
+        const innerW = Math.max(0, halfW - r);
+        const innerH = Math.max(0, halfH - r);
+
+        for (let y = 0; y < height; y++) {
+          for (let x = 0; x < width; x++) {
+            const px = x + 0.5 - halfW;
+            const py = y + 0.5 - halfH;
+            const qx = Math.abs(px) - innerW;
+            const qy = Math.abs(py) - innerH;
+            const mx = Math.max(qx, 0);
+            const my = Math.max(qy, 0);
+            const outside = Math.hypot(mx, my);
+            const inside = Math.min(Math.max(qx, qy), 0);
+            const sdf = outside + inside - r;
+            const edgeDist = Math.max(0, -sdf);
+
+            let dx = 0;
+            let dy = 0;
+
+            if (edgeDist < bezel) {
+              const t = 1 - edgeDist / bezel;
+              const strength = Math.pow(t, 2.2);
+              let nx = 0;
+              let ny = 0;
+              if (outside > 0.0001) {
+                nx = (mx / outside) * Math.sign(px);
+                ny = (my / outside) * Math.sign(py);
+              } else if (qx > qy) {
+                nx = Math.sign(px);
+              } else {
+                ny = Math.sign(py);
+              }
+              dx = -nx * strength;
+              dy = -ny * strength;
+            }
+
+            const i = (y * width + x) * 4;
+            data[i] = Math.max(0, Math.min(255, Math.round(128 + dx * 127)));
+            data[i + 1] = Math.max(0, Math.min(255, Math.round(128 + dy * 127)));
+            data[i + 2] = 128;
+            data[i + 3] = 255;
+          }
+        }
+        ctx.putImageData(img, 0, 0);
+        return canvas.toDataURL('image/png');
+      }
+
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+      const XLINK_NS = 'http://www.w3.org/1999/xlink';
+      const defs = document.getElementById('lgDefs');
+      const isChromium = Boolean(window.chrome) || /Chrome|Chromium|Edg|Brave|Arc|Dia/i.test(navigator.userAgent);
+
+      function applyLiquidGlassFilters() {
+        if (!isChromium || !defs) return;
+        const targets = document.querySelectorAll('.liquid-glass, .liquid-glass-circle');
+        targets.forEach((el, idx) => {
+          const rect = el.getBoundingClientRect();
+          const w = Math.round(rect.width);
+          const h = Math.round(rect.height);
+          if (w < 16 || h < 16) return;
+
+          const id = 'lg-filter-' + idx;
+          const computedRadius = parseFloat(getComputedStyle(el).borderTopLeftRadius) || Math.min(w, h) / 2;
+          const radius = Math.min(computedRadius, w / 2, h / 2);
+          const bezel = Math.min(w, h) * 0.24;
+          const scale = Math.round(Math.min(w, h) * 0.36);
+          const mapUrl = buildRefractionMap(w, h, radius, bezel);
+
+          const preloader = new Image();
+          preloader.onload = () => {
+            const old = document.getElementById(id);
+            if (old) old.remove();
+
+            const filter = document.createElementNS(SVG_NS, 'filter');
+            filter.setAttribute('id', id);
+            filter.setAttribute('filterUnits', 'userSpaceOnUse');
+            filter.setAttribute('primitiveUnits', 'userSpaceOnUse');
+            filter.setAttribute('x', '0');
+            filter.setAttribute('y', '0');
+            filter.setAttribute('width', String(w));
+            filter.setAttribute('height', String(h));
+            filter.setAttribute('color-interpolation-filters', 'sRGB');
+
+            const feImg = document.createElementNS(SVG_NS, 'feImage');
+            feImg.setAttribute('x', '0');
+            feImg.setAttribute('y', '0');
+            feImg.setAttribute('width', String(w));
+            feImg.setAttribute('height', String(h));
+            feImg.setAttribute('preserveAspectRatio', 'none');
+            feImg.setAttribute('result', 'dispMap');
+            feImg.setAttribute('href', mapUrl);
+            feImg.setAttributeNS(XLINK_NS, 'xlink:href', mapUrl);
+
+            const feDisp = document.createElementNS(SVG_NS, 'feDisplacementMap');
+            feDisp.setAttribute('in', 'SourceGraphic');
+            feDisp.setAttribute('in2', 'dispMap');
+            feDisp.setAttribute('scale', String(scale));
+            feDisp.setAttribute('xChannelSelector', 'R');
+            feDisp.setAttribute('yChannelSelector', 'G');
+            feDisp.setAttribute('result', 'bent');
+
+            const feBlur = document.createElementNS(SVG_NS, 'feGaussianBlur');
+            feBlur.setAttribute('in', 'bent');
+            feBlur.setAttribute('stdDeviation', '1.35');
+            feBlur.setAttribute('result', 'softBent');
+
+            const feSat = document.createElementNS(SVG_NS, 'feColorMatrix');
+            feSat.setAttribute('in', 'softBent');
+            feSat.setAttribute('type', 'saturate');
+            feSat.setAttribute('values', '1.7');
+
+            filter.appendChild(feImg);
+            filter.appendChild(feDisp);
+            filter.appendChild(feBlur);
+            filter.appendChild(feSat);
+            defs.appendChild(filter);
+
+            el.style.backdropFilter = 'none';
+            void el.offsetWidth;
+            el.style.backdropFilter = `url(#${id})`;
+            el.style.webkitBackdropFilter = `url(#${id})`;
+            root.classList.add('supports-refraction');
+          };
+          preloader.src = mapUrl;
+        });
+      }
+
+      if (isChromium) {
+        requestAnimationFrame(applyLiquidGlassFilters);
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(applyLiquidGlassFilters, 120);
+        });
+      }
+
+      const heroLogo = document.getElementById('heroLogo');
+      const navLogo = document.getElementById('navLogo');
+      if (heroLogo && navLogo) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            const heroVisible = entries[0].isIntersecting;
+            navLogo.classList.toggle('opacity-0', heroVisible);
+            navLogo.classList.toggle('scale-90', heroVisible);
+            navLogo.classList.toggle('pointer-events-none', heroVisible);
+          },
+          { threshold: 0.1 }
+        );
+        io.observe(heroLogo);
+      }
     })();
   </script>
 
