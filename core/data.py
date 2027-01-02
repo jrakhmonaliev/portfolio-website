@@ -2,7 +2,7 @@ PORTFOLIO_DATA = {
     "en": {
         "projects": [
             {
-                "name": "Wunderkind Exam Platform",
+                "name": "Wunderkind Online Exam Platform",
                 "short": "WK",
                 "logo": "/static/logos/wunderkind.png",
                 "logo_bg": "#141416",
@@ -10,9 +10,9 @@ PORTFOLIO_DATA = {
                 "status": "Live",
                 "is_live": True,
                 "description": (
-                    "IELTS Academic & CEFR mock exam platform (266 passing tests) used by a local learning center. "
-                    "Handles 30+ students taking a mock together from a teacher Control Room, extracts PDF exam "
-                    "papers via Claude & Gemini, grades Writing with Band-7 rewrites, and streams audio from Cloudflare R2."
+                    "PDF-to-web online exam platform used by a local learning center. Turns static IELTS & CEFR "
+                    "paper tests into live, timed browser exams for 30+ students at once — with a teacher Control Room, "
+                    "cloud audio streaming, instant AI Writing feedback (Claude & Gemini), and 266 passing tests."
                 ),
                 "primary_url": "https://wunderkindlc.uz",
                 "primary_label": "wunderkindlc.uz",
@@ -29,7 +29,7 @@ PORTFOLIO_DATA = {
                 ],
             },
             {
-                "name": "Telegram Suite — HR Mini App & Exam Bot",
+                "name": "Telegram Automation — Hiring App & Test Checker",
                 "short": "TG",
                 "logo": "/static/logos/telegram-suite.svg",
                 "logo_bg": "transparent",
@@ -37,10 +37,9 @@ PORTFOLIO_DATA = {
                 "status": "5 Branches",
                 "is_live": False,
                 "description": (
-                    "Built for Intellect_uz & Sirius Education across 5 school and learning-center branches. "
-                    "Includes a bilingual (UZ/RU) FastAPI + aiogram 3 hiring Mini App (photo & 60s voice intro, "
-                    "HMAC-SHA256 Telegram auth, per-branch HR dashboard, .xlsx export) and an exam-checking bot "
-                    "that generates A4 PDF rankings with ReportLab."
+                    "Built for Intellect_uz & Sirius Education across 5 school branches to remove manual hiring "
+                    "spreadsheets and paper test marking. Candidates apply inside Telegram with a photo and 60s voice "
+                    "intro (auto-exported to Excel per branch), while the test checker grades answers and builds ranked PDF reports."
                 ),
                 "primary_url": "https://github.com/jrakhmonaliev/hrbot",
                 "primary_label": "HR Bot",
@@ -50,14 +49,13 @@ PORTFOLIO_DATA = {
                     "FastAPI",
                     "aiogram 3",
                     "Telegram Mini App",
-                    "SQLite WAL",
-                    "HMAC-SHA256",
-                    "ReportLab PDF",
+                    "Excel Export",
+                    "PDF Reports",
                     "Docker",
                 ],
             },
             {
-                "name": "Tayyib.io",
+                "name": "Tayyib.io — Halal Ingredient Checker",
                 "short": "TY",
                 "logo": "/static/logos/tayyib.png",
                 "logo_bg": "#ffffff",
@@ -65,9 +63,9 @@ PORTFOLIO_DATA = {
                 "status": "Open Source",
                 "is_live": False,
                 "description": (
-                    "Halal ingredient checker and REST API with per-madhab rulings (Hanafi, Maliki, Shafi'i, Hanbali). "
-                    "Checks 156+ indexed additives & E-codes, looks up barcodes via Open Food Facts, reads label "
-                    "photos using Groq Vision OCR, and includes JWT auth and Swagger API docs."
+                    "Halal ingredient checker app and REST API that saves shoppers from manually googling E-codes "
+                    "and food additives. Classifies 156+ additives by madhab (Hanafi, Maliki, Shafi'i, Hanbali), "
+                    "looks up product barcodes via Open Food Facts, and reads ingredient labels straight from photos."
                 ),
                 "primary_url": "https://github.com/jrakhmonaliev/tayyibio",
                 "primary_label": "github.com/jrakhmonaliev/tayyibio",
@@ -76,10 +74,8 @@ PORTFOLIO_DATA = {
                 "tags": [
                     "Django 6",
                     "DRF",
-                    "SimpleJWT",
-                    "Groq Vision",
+                    "JWT",
                     "Open Food Facts",
-                    "Swagger",
                     "Docker",
                 ],
             },
@@ -114,13 +110,14 @@ PORTFOLIO_DATA = {
                 "logo": "/static/logos/wunderkind.png",
                 "logo_bg": "#141416",
                 "logo_pad": "p-2",
-                "role": "Backend & DevOps Developer (Contract & Teaching)",
+                "role": "Backend & DevOps Engineer (Contract & Teaching)",
                 "location": "Tashkent / Fergana",
                 "dates": "Apr 2026 — Present",
                 "bullets": [
-                    "Built and run wunderkindlc.uz (Django 6, PostgreSQL 16, 266 tests) — a live IELTS & CEFR mock platform handling 30+ students at once, with AI PDF exam parsing and Writing feedback.",
-                    "Set up the full Azure deploy pipeline with Terraform (VM, VNet, NSG, Static IP), Docker behind Caddy, Cloudflare R2 audio streaming, and GitHub Actions pushing to GHCR.",
-                    "Built a Telegram hiring Mini App (FastAPI + aiogram 3, voice/photo capture, .xlsx export) and PDF exam-ranking bot for Intellect_uz & Sirius Education (5 branches), and taught Python backend to 25+ students at IT Center.",
+                    "Built and run wunderkindlc.uz, a PDF-to-web online exam platform converting traditional IELTS & CEFR paper tests into live timed browser exams for 30+ students at once (Django, PostgreSQL, AI Writing feedback, 266 tests).",
+                    "Automated Linux servers, domains, DNS, firewalls, and HTTPS (Caddy) across AWS and recently Azure using Terraform, Docker, and GitHub Actions — turning deploys into a single Git push.",
+                    "Eliminated manual job applications and paper test grading across 5 school branches with a bilingual Telegram hiring app (Excel export) and an automated PDF test-checker bot.",
+                    "Led zero-to-production bootcamps at IT Center for 40 beginners — 15 Foundation students (programming basics) and 25 Python Backend students (Django, APIs, Git, deployment) — via weekly code reviews.",
                 ],
             },
             {
@@ -133,24 +130,24 @@ PORTFOLIO_DATA = {
                 "location": "Tashkent",
                 "dates": "Jun — Oct 2024",
                 "bullets": [
-                    "Set up HA Kubernetes clusters on RHEL with Kubespray for internal UAT environments alongside senior engineers from Hungary.",
-                    "Maintained GitLab CI and Jenkins pipelines across dev, UAT, and production.",
-                    "Moved manual server setup into Terraform configs and managed Kubernetes RBAC policies for 10+ engineers.",
+                    "Partnered with senior engineers from Hungary to deploy and troubleshoot Linux Kubernetes clusters for banking test environments.",
+                    "Maintained GitLab CI pipelines across dev, UAT, and production, fixing failed builds to keep releases on track.",
+                    "Moved manual server setup into Terraform configs and set up Kubernetes RBAC access controls for 10+ engineers.",
                 ],
             },
         ],
         "skills": {
             "Cloud & DevOps": [
-                "Azure", "AWS", "Terraform", "Docker", "Kubernetes", "Kubespray",
+                "AWS", "Azure", "Terraform", "Docker", "Kubernetes", "Kubespray",
                 "GitHub Actions", "GitLab CI", "Caddy", "Cloudflare R2",
             ],
             "Backend & Data": [
-                "Python", "Django", "DRF", "FastAPI", "aiogram 3", "PostgreSQL",
-                "SQLite", "REST APIs", "JWT / HMAC", "Linux", "Bash",
+                "Python", "SQL", "Linux", "Bash", "Django", "DRF", "FastAPI",
+                "aiogram 3", "PostgreSQL", "SQLite", "REST APIs",
             ],
-            "AI & Tools": [
-                "Claude API", "Gemini API", "Groq Vision", "Telegram Mini Apps",
-                "ReportLab PDF", "pytest",
+            "Networking & Security": [
+                "DNS & Domains", "HTTP/HTTPS & TLS", "Firewalls",
+                "Kubernetes RBAC", "JWT",
             ],
         },
         "education": [
@@ -215,7 +212,7 @@ PORTFOLIO_DATA = {
     "ru": {
         "projects": [
             {
-                "name": "Wunderkind Exam Platform",
+                "name": "Wunderkind Online Exam Platform",
                 "short": "WK",
                 "logo": "/static/logos/wunderkind.png",
                 "logo_bg": "#141416",
@@ -223,9 +220,9 @@ PORTFOLIO_DATA = {
                 "status": "Live",
                 "is_live": True,
                 "description": (
-                    "Платформа для mock-экзаменов IELTS Academic и CEFR (266 тестов), которой каждый день "
-                    "пользуется учебный центр. Держит 30+ студентов одновременно через Control Room, парсит "
-                    "PDF-экзамены через Claude и Gemini, проверяет Writing с рерайтом на Band 7 и стримит аудио с Cloudflare R2."
+                    "Онлайн-платформа формата PDF-to-web для mock-экзаменов IELTS и CEFR. Превращает обычные "
+                    "бумажные/PDF-тесты в живые экзамены в браузере с таймером для 30+ студентов одновременно — "
+                    "с Control Room для преподавателя, аудио из облака, мгновенным AI-разбором Writing (Claude и Gemini) и 266 автотестами."
                 ),
                 "primary_url": "https://wunderkindlc.uz",
                 "primary_label": "wunderkindlc.uz",
@@ -242,7 +239,7 @@ PORTFOLIO_DATA = {
                 ],
             },
             {
-                "name": "Telegram Suite — HR Mini App & Exam Bot",
+                "name": "Telegram-автоматизация — Найм и Проверка тестов",
                 "short": "TG",
                 "logo": "/static/logos/telegram-suite.svg",
                 "logo_bg": "transparent",
@@ -250,9 +247,9 @@ PORTFOLIO_DATA = {
                 "status": "5 филиалов",
                 "is_live": False,
                 "description": (
-                    "Сделал для Intellect_uz и Sirius Education на 5 филиалов школ и учебных центров. "
-                    "Внутри — HR Mini App (UZ/RU) на FastAPI + aiogram 3 (фото, 60-сек голосовое, Telegram "
-                    "HMAC-SHA256 auth, панель по филиалам, экспорт в .xlsx) и Exam Bot, который проверяет ответы и собирает PDF-рейтинг через ReportLab."
+                    "Сделал для Intellect_uz и Sirius Education на 5 филиалов, чтобы убрать ручной сбор анкет в таблицах "
+                    "и ручную проверку тестов. Кандидаты подаются прямо в Telegram (фото и 60-сек голосовое, автовыгрузка в Excel по филиалам), "
+                    "а бот проверки тестов автоматически считает баллы и собирает PDF-рейтинг."
                 ),
                 "primary_url": "https://github.com/jrakhmonaliev/hrbot",
                 "primary_label": "HR Bot",
@@ -262,14 +259,13 @@ PORTFOLIO_DATA = {
                     "FastAPI",
                     "aiogram 3",
                     "Telegram Mini App",
-                    "SQLite WAL",
-                    "HMAC-SHA256",
-                    "ReportLab PDF",
+                    "Excel Export",
+                    "PDF Reports",
                     "Docker",
                 ],
             },
             {
-                "name": "Tayyib.io",
+                "name": "Tayyib.io — Проверка халяль-ингредиентов",
                 "short": "TY",
                 "logo": "/static/logos/tayyib.png",
                 "logo_bg": "#ffffff",
@@ -277,9 +273,9 @@ PORTFOLIO_DATA = {
                 "status": "Open Source",
                 "is_live": False,
                 "description": (
-                    "Сервис и REST API для проверки халяльности ингредиентов по 4 мазхабам (ханафитский, маликитский, "
-                    "шафиитский, ханбалитский). База на 156+ добавок и E-кодов, поиск по штрихкоду через Open Food Facts, "
-                    "OCR этикеток через Groq Vision, JWT auth и Swagger."
+                    "Приложение и REST API для проверки халяльности продуктов, чтобы не гуглить вручную E-коды "
+                    "на упаковке. Проверяет 156+ добавок по 4 мазхабам (ханафитский, маликитский, шафиитский, ханбалитский), "
+                    "ищет товары по штрихкоду через Open Food Facts и считывает состав прямо с фото этикетки."
                 ),
                 "primary_url": "https://github.com/jrakhmonaliev/tayyibio",
                 "primary_label": "github.com/jrakhmonaliev/tayyibio",
@@ -288,10 +284,8 @@ PORTFOLIO_DATA = {
                 "tags": [
                     "Django 6",
                     "DRF",
-                    "SimpleJWT",
-                    "Groq Vision",
+                    "JWT",
                     "Open Food Facts",
-                    "Swagger",
                     "Docker",
                 ],
             },
@@ -326,13 +320,14 @@ PORTFOLIO_DATA = {
                 "logo": "/static/logos/wunderkind.png",
                 "logo_bg": "#141416",
                 "logo_pad": "p-2",
-                "role": "Backend & DevOps Developer (Контракты и преподавание)",
+                "role": "Backend & DevOps Engineer (Контракты и преподавание)",
                 "location": "Ташкент / Фергана",
                 "dates": "Апр 2026 — сейчас",
                 "bullets": [
-                    "Сделал с нуля и поддерживаю wunderkindlc.uz (Django 6, PostgreSQL 16, 266 тестов) — платформу IELTS/CEFR на 30+ студентов одновременно, с AI-парсингом PDF и проверкой Writing.",
-                    "Настроил deploy в Azure через Terraform (VM, VNet, NSG, Static IP), Docker за Caddy, аудио-стриминг через Cloudflare R2 и GitHub Actions с пушем в GHCR.",
-                    "Сделал HR Mini App (FastAPI + aiogram 3, фото/голос, экспорт .xlsx) и Exam Bot с PDF-рейтингами для Intellect_uz и Sirius Education (5 филиалов), а также обучил 25+ студентов Python backend в IT Center.",
+                    "Сделал и поддерживаю wunderkindlc.uz — PDF-to-web платформу, переводящую бумажные тесты IELTS/CEFR в живые онлайн-экзамены для 30+ студентов одновременно (Django, PostgreSQL, AI-проверка Writing, 266 тестов).",
+                    "Автоматизировал Linux-серверы, домены, DNS, файрволы и HTTPS (Caddy) в AWS и недавно в Azure через Terraform, Docker и GitHub Actions — деплой в один git push.",
+                    "Убрал ручной сбор анкет и ручную проверку тестов в 5 филиалах школ: сделал Telegram HR-сервис (автовыгрузка в Excel) и бота для проверки тестов с PDF-рейтингами.",
+                    "Обучил 40 студентов с нуля в буткемпах IT Center: 15 студентов Foundation (основы программирования) и 25 студентов Python Backend (Django, REST API, Git и деплой) через еженедельные code review.",
                 ],
             },
             {
@@ -345,24 +340,24 @@ PORTFOLIO_DATA = {
                 "location": "Ташкент",
                 "dates": "Июн — Окт 2024",
                 "bullets": [
-                    "Поднимал HA-кластеры Kubernetes на RHEL через Kubespray для UAT-сред банка вместе с senior-инженерами из Венгрии.",
-                    "Поддерживал CI/CD-пайплайны в GitLab CI и Jenkins для dev, UAT и production.",
-                    "Перенёс ручную настройку серверов в Terraform и настраивал Kubernetes RBAC для команды из 10+ инженеров.",
+                    "Поднимал и отлаживал Linux Kubernetes-кластеры для тестовых сред банка вместе с senior-инженерами из Венгрии.",
+                    "Поддерживал CI/CD-пайплайны в GitLab CI для dev, UAT и production, разбирая падения сборок.",
+                    "Перенёс ручную настройку серверов в Terraform и настроил разграничение прав Kubernetes RBAC для команды из 10+ инженеров.",
                 ],
             },
         ],
         "skills": {
             "Cloud & DevOps": [
-                "Azure", "AWS", "Terraform", "Docker", "Kubernetes", "Kubespray",
+                "AWS", "Azure", "Terraform", "Docker", "Kubernetes", "Kubespray",
                 "GitHub Actions", "GitLab CI", "Caddy", "Cloudflare R2",
             ],
             "Backend & Data": [
-                "Python", "Django", "DRF", "FastAPI", "aiogram 3", "PostgreSQL",
-                "SQLite", "REST APIs", "JWT / HMAC", "Linux", "Bash",
+                "Python", "SQL", "Linux", "Bash", "Django", "DRF", "FastAPI",
+                "aiogram 3", "PostgreSQL", "SQLite", "REST APIs",
             ],
-            "AI & Tools": [
-                "Claude API", "Gemini API", "Groq Vision", "Telegram Mini Apps",
-                "ReportLab PDF", "pytest",
+            "Networking & Security": [
+                "DNS & Domains", "HTTP/HTTPS & TLS", "Firewalls",
+                "Kubernetes RBAC", "JWT",
             ],
         },
         "education": [
@@ -427,7 +422,7 @@ PORTFOLIO_DATA = {
     "uz": {
         "projects": [
             {
-                "name": "Wunderkind Exam Platform",
+                "name": "Wunderkind Online Exam Platform",
                 "short": "WK",
                 "logo": "/static/logos/wunderkind.png",
                 "logo_bg": "#141416",
@@ -435,9 +430,9 @@ PORTFOLIO_DATA = {
                 "status": "Live",
                 "is_live": True,
                 "description": (
-                    "O‘quv markazi har kuni ishlatadigan IELTS Academic va CEFR mock platformasi (266 ta test). "
-                    "Control Room orqali 30+ o‘quvchi bir vaqtda imtihon topshiradi, Claude va Gemini PDF testlarni "
-                    "parse qiladi, Writing’ni Band-7 rewrite bilan tekshiradi, audio esa Cloudflare R2 dan stream bo‘ladi."
+                    "Oddiy qog‘oz va PDF IELTS/CEFR testlarini jonli online brauzer imtihoniga aylantiruvchi "
+                    "PDF-to-web platforma. Bir vaqtda 30+ o‘quvchi taymer bilan imtihon topshiradi, o‘qituvchi "
+                    "Control Room’dan kuzatadi, AI (Claude va Gemini) Writing’ni tez tekshiradi (266 ta autotest)."
                 ),
                 "primary_url": "https://wunderkindlc.uz",
                 "primary_label": "wunderkindlc.uz",
@@ -454,7 +449,7 @@ PORTFOLIO_DATA = {
                 ],
             },
             {
-                "name": "Telegram Suite — HR Mini App & Exam Bot",
+                "name": "Telegram Automation — HR App va Test Checker",
                 "short": "TG",
                 "logo": "/static/logos/telegram-suite.svg",
                 "logo_bg": "transparent",
@@ -462,9 +457,9 @@ PORTFOLIO_DATA = {
                 "status": "5 filial",
                 "is_live": False,
                 "description": (
-                    "Intellect_uz va Sirius Education’ning 5 ta filiali uchun qilingan Telegram tizimi. "
-                    "Ichida FastAPI + aiogram 3 da qilingan UZ/RU HR Mini App (rasm, 60s ovozli xabar, "
-                    "HMAC-SHA256 Telegram auth, filial HR dashboard, .xlsx export) va ReportLab’da A4 PDF reyting chiqaradigan Exam Bot bor."
+                    "Intellect_uz va Sirius Education’ning 5 ta filiali uchun qo‘lda ariza yig‘ish va qog‘oz test "
+                    "tekshirishni to‘liq avtomatlashtirgan Telegram tizimi. Nomzodlar Telegram’da rasm va 60s ovozli "
+                    "tanishtiruv yuboradi (HR uchun Excel’ga tayyor chiqadi), test checker bot esa javoblarni tekshirib PDF reyting chiqaradi."
                 ),
                 "primary_url": "https://github.com/jrakhmonaliev/hrbot",
                 "primary_label": "HR Bot",
@@ -474,14 +469,13 @@ PORTFOLIO_DATA = {
                     "FastAPI",
                     "aiogram 3",
                     "Telegram Mini App",
-                    "SQLite WAL",
-                    "HMAC-SHA256",
-                    "ReportLab PDF",
+                    "Excel Export",
+                    "PDF Reports",
                     "Docker",
                 ],
             },
             {
-                "name": "Tayyib.io",
+                "name": "Tayyib.io — Halol tarkib tekshiruvchi ilova",
                 "short": "TY",
                 "logo": "/static/logos/tayyib.png",
                 "logo_bg": "#ffffff",
@@ -489,9 +483,9 @@ PORTFOLIO_DATA = {
                 "status": "Open Source",
                 "is_live": False,
                 "description": (
-                    "4 mazhab (Hanafiy, Molikiy, Shofe’iy, Hanbaliy) bo‘yicha halol tarkib tekshiruvchi web app va REST API. "
-                    "156+ E-kod va ingredient bazasi, Open Food Facts orqali barcode lookup, Groq Vision OCR bilan "
-                    "rasmdan tarkib o‘qish, JWT auth va Swagger docs."
+                    "Mahsulot qadog‘idagi E-kod va qo‘shimchalarni qo‘lda Google’dan qidirish muammosini yechadigan "
+                    "halol tarkib tekshiruvchi app va REST API. 156+ qo‘shimchani 4 mazhab bo‘yicha ajratadi, "
+                    "shtrix-kodni Open Food Facts’dan tekshiradi va rasm orqali tarkibni o‘qiydi."
                 ),
                 "primary_url": "https://github.com/jrakhmonaliev/tayyibio",
                 "primary_label": "github.com/jrakhmonaliev/tayyibio",
@@ -500,10 +494,8 @@ PORTFOLIO_DATA = {
                 "tags": [
                     "Django 6",
                     "DRF",
-                    "SimpleJWT",
-                    "Groq Vision",
+                    "JWT",
                     "Open Food Facts",
-                    "Swagger",
                     "Docker",
                 ],
             },
@@ -538,13 +530,14 @@ PORTFOLIO_DATA = {
                 "logo": "/static/logos/wunderkind.png",
                 "logo_bg": "#141416",
                 "logo_pad": "p-2",
-                "role": "Backend & DevOps Developer (Contract & Teaching)",
+                "role": "Backend & DevOps Engineer (Contract & Teaching)",
                 "location": "Toshkent / Farg‘ona",
                 "dates": "Apr 2026 — hozir",
                 "bullets": [
-                    "wunderkindlc.uz (Django 6, PostgreSQL 16, 266 ta test) ni noldan qildim va yuritaman — bir vaqtda 30+ o‘quvchi kiradigan IELTS va CEFR mock platforma, AI PDF parsing va Writing tekshirish bilan.",
-                    "Azure’da Terraform (VM, VNet, NSG, Static IP), Caddy ortida Docker, Cloudflare R2 audio streaming va GHCR’ga push qiladigan GitHub Actions CI/CD ni yo‘lga qo‘ydim.",
-                    "Intellect_uz va Sirius Education’ning 5 ta filiali uchun Telegram HR Mini App (FastAPI + aiogram 3, rasm/ovoz, .xlsx export) va PDF reytingli Exam Bot qildim, hamda IT Center’da 25+ o‘quvchiga Python backend o‘rgatdim.",
+                    "wunderkindlc.uz — qog‘oz/PDF IELTS va CEFR testlarini bir vaqtda 30+ o‘quvchi topshiradigan jonli online brauzer imtihoniga aylantiruvchi PDF-to-web platformani yaratdim va yuritaman (Django, PostgreSQL, AI Writing, 266 test).",
+                    "AWS va yaqinda Azure’da Linux serverlar, domen, DNS, firewall va HTTPS (Caddy) ni Terraform, Docker hamda GitHub Actions orqali bitta git push’da deploy bo‘ladigan qilib avtomatlashtirdim.",
+                    "5 ta maktab filialida qo‘lda ariza yig‘ish va qog‘oz test tekshirishni avtomatlashtirdim: Telegram HR ilovasi (Excel export) va avtomatik PDF reyting chiqaruvchi test checker bot qildim.",
+                    "IT Center bootcamp’larida jami 40 nafar boshlovchini noldan o‘qitdim: 15 nafar Foundation (dasturlash asoslari) va 25 nafar Python Backend (Django, API, Git va deploy) o‘quvchilari.",
                 ],
             },
             {
@@ -557,24 +550,24 @@ PORTFOLIO_DATA = {
                 "location": "Toshkent",
                 "dates": "Iyun — Okt 2024",
                 "bullets": [
-                    "Vengriyalik senior muhandislar bilan birga bankning UAT muhitlari uchun RHEL’da Kubespray orqali HA Kubernetes cluster’lar ko‘tardik.",
-                    "Dev, UAT va production uchun GitLab CI va Jenkins’da CI/CD pipeline’larni yuritdim.",
-                    "Qo‘lda qilinadigan server sozlamalarini Terraform’ga o‘tkazdim va 10+ muhandis uchun Kubernetes RBAC policy’larni sozladim.",
+                    "Vengriyalik senior muhandislar bilan birga bankning test muhitlari uchun Linux Kubernetes cluster’larini o‘rnatdik va sozladik.",
+                    "Dev, UAT va production uchun GitLab CI pipeline’larini yuritib, xatolarni tez bartaraf qildim.",
+                    "Qo‘lda qilinadigan server sozlamalarini Terraform’ga o‘tkazdim va 10+ muhandis uchun Kubernetes RBAC huquqlarini sozladim.",
                 ],
             },
         ],
         "skills": {
             "Cloud & DevOps": [
-                "Azure", "AWS", "Terraform", "Docker", "Kubernetes", "Kubespray",
+                "AWS", "Azure", "Terraform", "Docker", "Kubernetes", "Kubespray",
                 "GitHub Actions", "GitLab CI", "Caddy", "Cloudflare R2",
             ],
             "Backend & Data": [
-                "Python", "Django", "DRF", "FastAPI", "aiogram 3", "PostgreSQL",
-                "SQLite", "REST APIs", "JWT / HMAC", "Linux", "Bash",
+                "Python", "SQL", "Linux", "Bash", "Django", "DRF", "FastAPI",
+                "aiogram 3", "PostgreSQL", "SQLite", "REST APIs",
             ],
-            "AI & Tools": [
-                "Claude API", "Gemini API", "Groq Vision", "Telegram Mini Apps",
-                "ReportLab PDF", "pytest",
+            "Networking & Security": [
+                "DNS & Domains", "HTTP/HTTPS & TLS", "Firewalls",
+                "Kubernetes RBAC", "JWT",
             ],
         },
         "education": [

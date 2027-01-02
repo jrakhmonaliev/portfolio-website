@@ -10,13 +10,13 @@ class PortfolioViewsTests(TestCase):
         response = self.client.get("/")
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Javokhirbek")
-        self.assertContains(response, "Wunderkind Exam Platform")
+        self.assertContains(response, "Wunderkind Online Exam Platform")
 
     def test_projects_page_renders_all_projects(self):
         response = self.client.get("/projects/")
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Wunderkind Exam Platform")
-        self.assertContains(response, "Telegram Suite")
+        self.assertContains(response, "Wunderkind Online Exam Platform")
+        self.assertContains(response, "Telegram Automation")
         self.assertContains(response, "Tayyib.io")
         self.assertContains(response, "ExamCook")
 
