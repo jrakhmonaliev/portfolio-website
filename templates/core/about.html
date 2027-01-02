@@ -110,7 +110,7 @@
         <p class="mt-5 text-lg font-semibold text-fg">{{ t.site_name }}</p>
         <p class="mt-1 text-sm text-muted-fg">{{ t.role_subtitle }}</p>
         <p class="mt-1 text-xs text-muted-fg/80">{{ t.location_label }}</p>
-        <a href="/static/resume.pdf" target="_blank" rel="noopener"
+        <a href="{{ resume_url }}" target="_blank" rel="noopener"
            class="glass-btn mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium text-fg">
           {{ t.view_resume_pdf }} &nearr;
         </a>

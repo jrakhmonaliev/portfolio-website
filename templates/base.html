@@ -424,7 +424,7 @@
           <li><a href="{% url 'about' %}" class="block py-3 hover:text-[var(--accent)]">{{ t.nav_about }}</a></li>
           <li><a href="{% url 'projects' %}" class="block py-3 hover:text-[var(--accent)]">{{ t.nav_projects }}</a></li>
           <li><a href="{% url 'blog_list' %}" class="block py-3 hover:text-[var(--accent)]">{{ t.nav_blog }}</a></li>
-          <li><a href="/static/resume.pdf" target="_blank" rel="noopener" class="block py-3 text-[var(--accent)]">{{ t.nav_resume_pdf }} &nearr;</a></li>
+          <li><a href="{{ resume_url }}" target="_blank" rel="noopener" class="block py-3 text-[var(--accent)]">{{ t.nav_resume_pdf }} &nearr;</a></li>
         </ul>
       </nav>
       <div class="mt-6 flex items-center gap-2 border-t border-hairline pt-5">
@@ -454,7 +454,7 @@
             <a href="{% url 'about' %}" class="transition hover:text-[var(--accent)]">{{ t.nav_about }}</a>
             <a href="{% url 'projects' %}" class="transition hover:text-[var(--accent)]">{{ t.nav_projects }}</a>
             <a href="{% url 'blog_list' %}" class="transition hover:text-[var(--accent)]">{{ t.nav_blog }}</a>
-            <a href="/static/resume.pdf" target="_blank" rel="noopener" class="transition hover:text-[var(--accent)]">{{ t.nav_resume }}</a>
+            <a href="{{ resume_url }}" target="_blank" rel="noopener" class="transition hover:text-[var(--accent)]">{{ t.nav_resume }}</a>
           </div>
           <p class="text-sm text-muted-fg">{{ t.footer_copyright }}</p>
         </div>
