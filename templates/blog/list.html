@@ -1,16 +1,16 @@
 {% extends "base.html" %}
 
-{% block title %}Blog — Javokhirbek Rakhmonaliev{% endblock %}
+{% block title %}{{ t.blog_page_title }}{% endblock %}
 
 {% block content %}
 
 <section class="page-enter mt-12 sm:mt-20">
   <header class="max-w-2xl">
     <h1 class="text-4xl font-semibold tracking-tight text-fg sm:text-5xl">
-      Writing on infrastructure, backend, and shipping software.
+      {{ t.blog_heading }}
     </h1>
     <p class="mt-6 text-base leading-7 text-muted-fg">
-      Notes and lessons learned from deploying cloud systems, building web products, and operating production workloads.
+      {{ t.blog_intro }}
     </p>
   </header>
 
@@ -39,7 +39,7 @@
                 {{ post.excerpt }}
               </p>
               <div class="relative z-10 mt-3.5 flex items-center text-sm font-medium text-[var(--accent)]">
-                Read article
+                {{ t.read_article }}
                 <svg class="ml-1 size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></svg>
               </div>
             </div>
@@ -47,7 +47,7 @@
         {% endfor %}
       </div>
     {% else %}
-      <p class="text-sm text-muted-fg py-8">No published posts yet.</p>
+      <p class="text-sm text-muted-fg py-8">{{ t.no_posts }}</p>
     {% endif %}
   </div>
 </section>

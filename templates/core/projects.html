@@ -1,17 +1,16 @@
 {% extends "base.html" %}
 
-{% block title %}Projects — Javokhirbek Rakhmonaliev{% endblock %}
+{% block title %}{{ t.projects_page_title }}{% endblock %}
 
 {% block content %}
 
 <section class="page-enter mt-12 sm:mt-20">
   <header class="max-w-2xl">
     <h1 class="text-4xl font-semibold tracking-tight text-fg sm:text-5xl">
-      Things I’ve built and shipped.
+      {{ t.projects_heading }}
     </h1>
     <p class="mt-6 text-base leading-7 text-muted-fg">
-      Production platforms, contract systems, REST APIs, and Telegram tools built end-to-end.
-      More source code is available on
+      {{ t.projects_intro_prefix }}
       <a href="https://github.com/jrakhmonaliev" target="_blank" rel="noopener" class="link-underline text-fg">GitHub</a>.
     </p>
   </header>
@@ -23,12 +22,12 @@
 
         <div class="relative z-10 w-full">
           <div class="flex items-center justify-between">
-            <div class="flex size-12 items-center justify-center rounded-full text-xs font-semibold shadow-sm ring-1 ring-[var(--border)]"
-                 style="background-color: {{ project.badge_bg }}; color: {{ project.badge_fg }};">
-              {{ project.short }}
+            <div class="flex size-12 items-center justify-center overflow-hidden rounded-2xl shadow-sm ring-1 ring-[var(--border)] {{ project.logo_pad }}"
+                 style="background-color: {{ project.logo_bg }};">
+              <img src="{{ project.logo }}" alt="{{ project.name }}" class="size-full object-contain" />
             </div>
             <span class="inline-flex items-center gap-1.5 rounded-full bg-soft px-2.5 py-0.5 text-xs font-medium text-muted-fg ring-1 ring-[var(--border)]">
-              <span class="size-1.5 rounded-full {% if project.status == 'Live' %}bg-emerald-500{% else %}bg-[var(--accent)]{% endif %}"></span>
+              <span class="size-1.5 rounded-full {% if project.is_live %}bg-emerald-500{% else %}bg-[var(--accent)]{% endif %}"></span>
               {{ project.status }}
             </span>
           </div>

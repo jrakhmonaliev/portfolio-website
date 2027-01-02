@@ -16,9 +16,8 @@ class PortfolioViewsTests(TestCase):
         response = self.client.get("/projects/")
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Wunderkind Exam Platform")
+        self.assertContains(response, "Telegram Suite")
         self.assertContains(response, "Tayyib.io")
-        self.assertContains(response, "HR Bot")
-        self.assertContains(response, "Exam Bot")
         self.assertContains(response, "ExamCook")
 
     def test_about_page_renders(self):
@@ -30,6 +29,44 @@ class PortfolioViewsTests(TestCase):
     def test_blog_list_renders(self):
         response = self.client.get("/blog/")
         self.assertEqual(response.status_code, 200)
+
+
+class LanguageSwitchTests(TestCase):
+    def setUp(self):
+        self.client = Client(HTTP_HOST="localhost")
+
+    def test_switch_to_russian_persists_in_cookie(self):
+        resp = self.client.get("/lang/ru/?next=/about/")
+        self.assertRedirects(resp, "/about/")
+        self.assertEqual(resp.cookies["portfolio_lang"].value, "ru")
+
+        page = self.client.get("/about/")
+        self.assertEqual(page.status_code, 200)
+        self.assertContains(page, 'lang="ru"')
+        self.assertContains(page, "Обо мне.")
+        self.assertContains(page, "Ipoteka-Bank (OTP Group)")
+
+    def test_switch_to_uzbek_persists_in_cookie(self):
+        resp = self.client.get("/lang/uz/?next=/projects/")
+        self.assertRedirects(resp, "/projects/")
+        self.assertEqual(resp.cookies["portfolio_lang"].value, "uz")
+
+        page = self.client.get("/projects/")
+        self.assertEqual(page.status_code, 200)
+        self.assertContains(page, 'lang="uz"')
+        self.assertContains(page, "Qilgan loyihalarim.")
+        self.assertContains(page, "5 filial")
+
+    def test_query_param_overrides_language(self):
+        ru_home = self.client.get("/?lang=ru")
+        self.assertContains(ru_home, "DevOps- и backend-разработчик.")
+
+        uz_home = self.client.get("/?lang=uz")
+        self.assertContains(uz_home, "DevOps va backend dasturchi.")
+
+    def test_unsafe_next_redirect_falls_back_to_home(self):
+        resp = self.client.get("/lang/ru/?next=https://evil.example/phish")
+        self.assertRedirects(resp, "/")
 
 
 class AdminProtectionTests(TestCase):

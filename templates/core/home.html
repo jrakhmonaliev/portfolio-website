@@ -4,18 +4,16 @@
 
 <section class="page-enter mt-10 sm:mt-16 max-w-2xl">
   <div class="mb-7 inline-flex items-center gap-3">
-    <img src="/static/logo.svg" alt="Javokhirbek Rakhmonaliev"
+    <img src="/static/logo.svg" alt="{{ t.site_name }}"
          class="size-16 rounded-2xl shadow-md ring-1 ring-[var(--border)]" />
   </div>
 
   <h1 class="text-4xl font-semibold tracking-tight text-fg sm:text-5xl leading-[1.12]">
-    DevOps &amp; backend engineer building systems for production.
+    {{ t.hero_title }}
   </h1>
 
   <p class="mt-6 text-base leading-7 text-muted-fg">
-    I’m Javokhirbek Rakhmonaliev, based in Tashkent, Uzbekistan. I design and operate web platforms,
-    Telegram systems, Kubernetes infrastructure, and automated cloud pipelines — from Terraform and Docker
-    to Django, FastAPI, and AI workflows.
+    {{ t.hero_bio }}
   </p>
 
   <div class="mt-7 flex flex-wrap items-center gap-5">
@@ -38,7 +36,7 @@
     <span class="h-4 w-px bg-[var(--border)]"></span>
     <a href="/static/resume.pdf" target="_blank" rel="noopener"
        class="inline-flex items-center gap-1.5 text-sm font-medium text-fg transition hover:text-[var(--accent)]">
-      View resume
+      {{ t.view_resume }}
       <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8"/></svg>
     </a>
   </div>
@@ -50,9 +48,9 @@
     <div class="space-y-16">
       <div>
         <div class="flex items-center justify-between mb-8">
-          <h2 class="text-sm font-semibold tracking-tight text-fg">Featured Projects</h2>
+          <h2 class="text-sm font-semibold tracking-tight text-fg">{{ t.featured_projects }}</h2>
           <a href="{% url 'projects' %}" class="text-sm font-medium text-muted-fg transition hover:text-[var(--accent)]">
-            All projects &rarr;
+            {{ t.all_projects }} &rarr;
           </a>
         </div>
 
@@ -60,13 +58,19 @@
           {% for project in featured_projects %}
             <article class="content-card group">
               <div class="content-card-bg halo-surface"></div>
-              <div class="relative z-10 mb-2 flex items-center gap-2 text-xs text-muted-fg">
-                <span class="inline-flex items-center gap-1.5">
-                  <span class="size-1.5 rounded-full {% if project.status == 'Live' %}bg-emerald-500{% else %}bg-[var(--accent)]{% endif %}"></span>
-                  {{ project.status }}
-                </span>
-                <span>&middot;</span>
-                <span>{{ project.tags|slice:":3"|join:" · " }}</span>
+              <div class="relative z-10 mb-3 flex items-center gap-3">
+                <div class="flex size-9 flex-none items-center justify-center overflow-hidden rounded-xl shadow-sm ring-1 ring-[var(--border)] {{ project.logo_pad }}"
+                     style="background-color: {{ project.logo_bg }};">
+                  <img src="{{ project.logo }}" alt="{{ project.name }}" class="size-full object-contain" />
+                </div>
+                <div class="flex items-center gap-2 text-xs text-muted-fg">
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="size-1.5 rounded-full {% if project.is_live %}bg-emerald-500{% else %}bg-[var(--accent)]{% endif %}"></span>
+                    {{ project.status }}
+                  </span>
+                  <span>&middot;</span>
+                  <span>{{ project.tags|slice:":3"|join:" · " }}</span>
+                </div>
               </div>
               <h3 class="relative z-10 text-base font-semibold tracking-tight text-fg">
                 <a href="{{ project.primary_url }}" target="_blank" rel="noopener">
@@ -89,9 +93,9 @@
       {% if latest_posts %}
         <div class="border-t border-hairline pt-12">
           <div class="flex items-center justify-between mb-8">
-            <h2 class="text-sm font-semibold tracking-tight text-fg">Latest Writing</h2>
+            <h2 class="text-sm font-semibold tracking-tight text-fg">{{ t.latest_writing }}</h2>
             <a href="{% url 'blog_list' %}" class="text-sm font-medium text-muted-fg transition hover:text-[var(--accent)]">
-              All posts &rarr;
+              {{ t.all_posts }} &rarr;
             </a>
           </div>
           <div class="flex flex-col gap-10">
@@ -111,7 +115,7 @@
                   {{ post.excerpt }}
                 </p>
                 <div class="relative z-10 mt-3 flex items-center text-sm font-medium text-[var(--accent)]">
-                  Read article
+                  {{ t.read_article }}
                   <svg class="ml-1 size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></svg>
                 </div>
               </article>
@@ -129,14 +133,15 @@
             <rect x="2" y="7" width="20" height="14" rx="2"/>
             <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
           </svg>
-          <h2 class="text-sm font-semibold text-fg">Experience</h2>
+          <h2 class="text-sm font-semibold text-fg">{{ t.experience }}</h2>
         </div>
 
         <ol class="mt-6 space-y-5">
           {% for item in experience %}
             <li class="flex items-start gap-3.5 text-sm">
-              <div class="flex size-10 flex-none items-center justify-center rounded-full bg-soft text-xs font-semibold text-fg ring-1 ring-[var(--border)]">
-                {{ item.short }}
+              <div class="flex size-10 flex-none items-center justify-center overflow-hidden rounded-xl shadow-sm ring-1 ring-[var(--border)] {{ item.logo_pad }}"
+                   style="background-color: {{ item.logo_bg }};">
+                <img src="{{ item.logo }}" alt="{{ item.company }}" class="size-full object-contain" />
               </div>
               <div class="min-w-0 flex-1">
                 <p class="font-medium text-fg">{{ item.company }}</p>
@@ -149,7 +154,7 @@
 
         <a href="/static/resume.pdf" target="_blank" rel="noopener"
            class="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-soft px-4 py-2.5 text-sm font-medium text-fg ring-1 ring-[var(--border)] transition hover:bg-[var(--border)]">
-          Download CV
+          {{ t.download_cv }}
           <svg class="size-4 text-muted-fg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0-4-4m4 4 4-4M4 20h16"/>
           </svg>
@@ -161,14 +166,15 @@
           <svg class="size-5 text-muted-fg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
             <path stroke-linecap="round" stroke-linejoin="round" d="m12 3 10 5-10 5L2 8l10-5Zm0 10v8m-6-5v3c0 1.5 2.7 3 6 3s6-1.5 6-3v-3"/>
           </svg>
-          <h2 class="text-sm font-semibold text-fg">Education</h2>
+          <h2 class="text-sm font-semibold text-fg">{{ t.education }}</h2>
         </div>
 
         <ol class="mt-6 space-y-5">
           {% for ed in education %}
             <li class="flex items-start gap-3.5 text-sm">
-              <div class="flex size-10 flex-none items-center justify-center rounded-full bg-soft text-xs font-semibold text-fg ring-1 ring-[var(--border)]">
-                {{ ed.short }}
+              <div class="flex size-10 flex-none items-center justify-center overflow-hidden rounded-xl shadow-sm ring-1 ring-[var(--border)] {{ ed.logo_pad }}"
+                   style="background-color: {{ ed.logo_bg }};">
+                <img src="{{ ed.logo }}" alt="{{ ed.school }}" class="size-full object-contain" />
               </div>
               <div class="min-w-0 flex-1">
                 <p class="font-medium text-fg">{{ ed.school }}</p>
@@ -181,7 +187,7 @@
       </section>
 
       <section class="rounded-2xl border border-hairline bg-surface/60 p-6">
-        <h2 class="text-sm font-semibold text-fg">Core Stack</h2>
+        <h2 class="text-sm font-semibold text-fg">{{ t.core_stack }}</h2>
         <div class="mt-5 space-y-4">
           {% for group, items in skills.items %}
             <div>

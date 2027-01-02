@@ -7,6 +7,7 @@ Personal portfolio and Markdown blog built with Django, Tailwind CSS, Docker, Ca
 ## Features
 
 - Portfolio overview covering projects, experience, skills, education, certifications, and contact links
+- Trilingual interface (**EN / RU / UZ**) with cookie persistence and `?lang=` deep-link support
 - Built-in Markdown blog powered by Django Admin and `mistune`
 - Fail-closed admin protection designed for public repositories:
   - In production (`DEBUG=False`), the admin route is **not mounted at all** unless `ADMIN_URL` is set in server `.env` to a non-default secret path

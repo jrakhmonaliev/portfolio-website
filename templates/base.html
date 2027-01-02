@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" class="h-full antialiased dark">
+<html lang="{{ lang }}" class="h-full antialiased dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{% block title %}Javokhirbek Rakhmonaliev{% endblock %}</title>
-  <meta name="description" content="{% block meta_description %}DevOps &amp; backend engineer based in Tashkent, Uzbekistan.{% endblock %}" />
+  <title>{% block title %}{{ t.site_name }}{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}{{ t.meta_description }}{% endblock %}" />
   <link rel="icon" type="image/svg+xml" href="/static/logo.svg" />
 
   <script>
@@ -173,19 +173,19 @@
       <div class="mx-auto flex max-w-5xl items-center gap-4">
 
         <div class="flex flex-1">
-          <a href="{% url 'home' %}" aria-label="Home"
+          <a href="{% url 'home' %}" aria-label="{{ t.nav_home }}"
              class="group flex size-10 items-center justify-center rounded-xl bg-surface/90 p-0.5 shadow-lg shadow-black/5 ring-1 ring-[var(--border)] backdrop-blur-md transition hover:scale-105">
-            <img src="/static/logo.svg" alt="Javokhirbek Rakhmonaliev" class="size-9 rounded-[10px]" />
+            <img src="/static/logo.svg" alt="{{ t.site_name }}" class="size-9 rounded-[10px]" />
           </a>
         </div>
 
         <nav class="hidden md:block">
           <div class="halo-surface rounded-full bg-surface/90 px-3 shadow-lg shadow-black/5 ring-1 ring-[var(--border)] backdrop-blur-md">
-            <ul class="relative z-10 flex items-center text-sm font-medium">
+            <ul class="relative z-10 flex items-center text-sm font-medium whitespace-nowrap">
               <li>
                 <a href="{% url 'home' %}"
                    class="relative block px-3.5 py-2 transition {% if request.resolver_match.url_name == 'home' %}text-[var(--accent)]{% else %}text-fg hover:text-[var(--accent)]{% endif %}">
-                  Home
+                  {{ t.nav_home }}
                   {% if request.resolver_match.url_name == 'home' %}
                     <span class="absolute inset-x-1.5 -bottom-px h-px bg-gradient-to-r from-transparent via-[var(--accent)] to-transparent"></span>
                   {% endif %}
@@ -194,7 +194,7 @@
               <li>
                 <a href="{% url 'about' %}"
                    class="relative block px-3.5 py-2 transition {% if request.resolver_match.url_name == 'about' %}text-[var(--accent)]{% else %}text-fg hover:text-[var(--accent)]{% endif %}">
-                  About
+                  {{ t.nav_about }}
                   {% if request.resolver_match.url_name == 'about' %}
                     <span class="absolute inset-x-1.5 -bottom-px h-px bg-gradient-to-r from-transparent via-[var(--accent)] to-transparent"></span>
                   {% endif %}
@@ -203,7 +203,7 @@
               <li>
                 <a href="{% url 'projects' %}"
                    class="relative block px-3.5 py-2 transition {% if request.resolver_match.url_name == 'projects' %}text-[var(--accent)]{% else %}text-fg hover:text-[var(--accent)]{% endif %}">
-                  Projects
+                  {{ t.nav_projects }}
                   {% if request.resolver_match.url_name == 'projects' %}
                     <span class="absolute inset-x-1.5 -bottom-px h-px bg-gradient-to-r from-transparent via-[var(--accent)] to-transparent"></span>
                   {% endif %}
@@ -212,7 +212,7 @@
               <li>
                 <a href="{% url 'blog_list' %}"
                    class="relative block px-3.5 py-2 transition {% if request.resolver_match.url_name == 'blog_list' or request.resolver_match.url_name == 'blog_detail' %}text-[var(--accent)]{% else %}text-fg hover:text-[var(--accent)]{% endif %}">
-                  Blog
+                  {{ t.nav_blog }}
                   {% if request.resolver_match.url_name == 'blog_list' or request.resolver_match.url_name == 'blog_detail' %}
                     <span class="absolute inset-x-1.5 -bottom-px h-px bg-gradient-to-r from-transparent via-[var(--accent)] to-transparent"></span>
                   {% endif %}
@@ -222,10 +222,19 @@
           </div>
         </nav>
 
-        <div class="flex flex-1 items-center justify-end gap-3">
-          <button type="button" id="mobileMenuBtn" aria-label="Open menu"
+        <div class="flex flex-1 items-center justify-end gap-2.5">
+          <div class="hidden sm:inline-flex items-center rounded-full bg-surface/90 p-1 shadow-lg shadow-black/5 ring-1 ring-[var(--border)] backdrop-blur-md" role="group" aria-label="Language">
+            {% for code in supported_languages %}
+              <a href="{% url 'set_language' code %}?next={{ request.path|urlencode }}"
+                 class="rounded-full px-2.5 py-1 text-xs font-medium uppercase tracking-wide transition {% if lang == code %}bg-soft text-[var(--accent)] ring-1 ring-[var(--border)]{% else %}text-muted-fg hover:text-fg{% endif %}">
+                {{ code }}
+              </a>
+            {% endfor %}
+          </div>
+
+          <button type="button" id="mobileMenuBtn" aria-label="{{ t.nav_menu }}"
                   class="flex items-center gap-2 rounded-full bg-surface/90 px-4 py-2 text-sm font-medium text-fg shadow-lg shadow-black/5 ring-1 ring-[var(--border)] backdrop-blur-md md:hidden">
-            <span>Menu</span>
+            <span>{{ t.nav_menu }}</span>
             <svg class="size-3.5 text-muted-fg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
             </svg>
@@ -251,8 +260,8 @@
     <div id="mobileMenuBackdrop" class="fixed inset-0 bg-black/50 backdrop-blur-sm"></div>
     <div class="fixed inset-x-4 top-6 z-50 rounded-3xl bg-surface p-7 shadow-2xl ring-1 ring-[var(--border)]">
       <div class="flex items-center justify-between">
-        <span class="text-sm font-medium text-muted-fg">Navigation</span>
-        <button type="button" id="mobileMenuClose" aria-label="Close menu" class="p-1 text-muted-fg hover:text-fg">
+        <span class="text-sm font-medium text-muted-fg">{{ t.nav_navigation }}</span>
+        <button type="button" id="mobileMenuClose" aria-label="Close" class="p-1 text-muted-fg hover:text-fg">
           <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
           </svg>
@@ -260,13 +269,21 @@
       </div>
       <nav class="mt-5">
         <ul class="divide-y divide-[var(--border)] text-base font-medium text-fg">
-          <li><a href="{% url 'home' %}" class="block py-3 hover:text-[var(--accent)]">Home</a></li>
-          <li><a href="{% url 'about' %}" class="block py-3 hover:text-[var(--accent)]">About</a></li>
-          <li><a href="{% url 'projects' %}" class="block py-3 hover:text-[var(--accent)]">Projects</a></li>
-          <li><a href="{% url 'blog_list' %}" class="block py-3 hover:text-[var(--accent)]">Blog</a></li>
-          <li><a href="/static/resume.pdf" target="_blank" rel="noopener" class="block py-3 text-[var(--accent)]">Resume PDF &nearr;</a></li>
+          <li><a href="{% url 'home' %}" class="block py-3 hover:text-[var(--accent)]">{{ t.nav_home }}</a></li>
+          <li><a href="{% url 'about' %}" class="block py-3 hover:text-[var(--accent)]">{{ t.nav_about }}</a></li>
+          <li><a href="{% url 'projects' %}" class="block py-3 hover:text-[var(--accent)]">{{ t.nav_projects }}</a></li>
+          <li><a href="{% url 'blog_list' %}" class="block py-3 hover:text-[var(--accent)]">{{ t.nav_blog }}</a></li>
+          <li><a href="/static/resume.pdf" target="_blank" rel="noopener" class="block py-3 text-[var(--accent)]">{{ t.nav_resume_pdf }} &nearr;</a></li>
         </ul>
       </nav>
+      <div class="mt-6 flex items-center gap-2 border-t border-hairline pt-5">
+        {% for code in supported_languages %}
+          <a href="{% url 'set_language' code %}?next={{ request.path|urlencode }}"
+             class="flex-1 rounded-xl py-2 text-center text-xs font-semibold uppercase tracking-wide transition {% if lang == code %}bg-soft text-[var(--accent)] ring-1 ring-[var(--border)]{% else %}text-muted-fg hover:text-fg{% endif %}">
+            {{ code }}
+          </a>
+        {% endfor %}
+      </div>
     </div>
   </div>
 
@@ -283,12 +300,12 @@
       <div class="mx-auto max-w-5xl border-t border-hairline pt-10 pb-14">
         <div class="flex flex-col items-center justify-between gap-6 sm:flex-row">
           <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-medium text-fg">
-            <a href="{% url 'about' %}" class="transition hover:text-[var(--accent)]">About</a>
-            <a href="{% url 'projects' %}" class="transition hover:text-[var(--accent)]">Projects</a>
-            <a href="{% url 'blog_list' %}" class="transition hover:text-[var(--accent)]">Blog</a>
-            <a href="/static/resume.pdf" target="_blank" rel="noopener" class="transition hover:text-[var(--accent)]">Resume</a>
+            <a href="{% url 'about' %}" class="transition hover:text-[var(--accent)]">{{ t.nav_about }}</a>
+            <a href="{% url 'projects' %}" class="transition hover:text-[var(--accent)]">{{ t.nav_projects }}</a>
+            <a href="{% url 'blog_list' %}" class="transition hover:text-[var(--accent)]">{{ t.nav_blog }}</a>
+            <a href="/static/resume.pdf" target="_blank" rel="noopener" class="transition hover:text-[var(--accent)]">{{ t.nav_resume }}</a>
           </div>
-          <p class="text-sm text-muted-fg">&copy; 2026 Javokhirbek Rakhmonaliev.</p>
+          <p class="text-sm text-muted-fg">{{ t.footer_copyright }}</p>
         </div>
       </div>
     </div>
