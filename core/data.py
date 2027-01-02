@@ -11,7 +11,7 @@ PORTFOLIO_DATA = {
                 "is_live": True,
                 "description": (
                     "PDF-to-web online exam platform used by a local learning center. Turns static IELTS & CEFR "
-                    "paper tests into live, timed browser exams for 30+ students at once — with a teacher Control Room, "
+                    "paper tests into live, timed browser exams for 100+ students at once — with a teacher Control Room, "
                     "cloud audio streaming, instant AI Writing feedback (Claude & Gemini), and 266 passing tests."
                 ),
                 "primary_url": "https://wunderkindlc.uz",
@@ -114,7 +114,7 @@ PORTFOLIO_DATA = {
                 "location": "Tashkent / Fergana",
                 "dates": "Apr 2026 — Present",
                 "bullets": [
-                    "Built and run wunderkindlc.uz, a PDF-to-web online exam platform converting traditional IELTS & CEFR paper tests into live timed browser exams for 30+ students at once (Django, PostgreSQL, AI Writing feedback, 266 tests).",
+                    "Built and run wunderkindlc.uz, a PDF-to-web online exam platform converting traditional IELTS & CEFR paper tests into live timed browser exams for 100+ students at once (Django, PostgreSQL, AI Writing feedback, 266 tests).",
                     "Automated Linux servers, domains, DNS, firewalls, and HTTPS (Caddy) across AWS and recently Azure using Terraform, Docker, and GitHub Actions — turning deploys into a single Git push.",
                     "Eliminated manual job applications and paper test grading across 5 school branches with a bilingual Telegram hiring app (Excel export) and an automated PDF test-checker bot.",
                     "Led zero-to-production bootcamps at IT Center for 40 beginners — 15 Foundation students (programming basics) and 25 Python Backend students (Django, APIs, Git, deployment) — via weekly code reviews.",
@@ -221,7 +221,7 @@ PORTFOLIO_DATA = {
                 "is_live": True,
                 "description": (
                     "Онлайн-платформа формата PDF-to-web для mock-экзаменов IELTS и CEFR. Превращает обычные "
-                    "бумажные/PDF-тесты в живые экзамены в браузере с таймером для 30+ студентов одновременно — "
+                    "бумажные/PDF-тесты в живые экзамены в браузере с таймером для 100+ студентов одновременно — "
                     "с Control Room для преподавателя, аудио из облака, мгновенным AI-разбором Writing (Claude и Gemini) и 266 автотестами."
                 ),
                 "primary_url": "https://wunderkindlc.uz",
@@ -324,7 +324,7 @@ PORTFOLIO_DATA = {
                 "location": "Ташкент / Фергана",
                 "dates": "Апр 2026 — сейчас",
                 "bullets": [
-                    "Сделал и поддерживаю wunderkindlc.uz — PDF-to-web платформу, переводящую бумажные тесты IELTS/CEFR в живые онлайн-экзамены для 30+ студентов одновременно (Django, PostgreSQL, AI-проверка Writing, 266 тестов).",
+                    "Сделал и поддерживаю wunderkindlc.uz — PDF-to-web платформу, переводящую бумажные тесты IELTS/CEFR в живые онлайн-экзамены для 100+ студентов одновременно (Django, PostgreSQL, AI-проверка Writing, 266 тестов).",
                     "Автоматизировал Linux-серверы, домены, DNS, файрволы и HTTPS (Caddy) в AWS и недавно в Azure через Terraform, Docker и GitHub Actions — деплой в один git push.",
                     "Убрал ручной сбор анкет и ручную проверку тестов в 5 филиалах школ: сделал Telegram HR-сервис (автовыгрузка в Excel) и бота для проверки тестов с PDF-рейтингами.",
                     "Обучил 40 студентов с нуля в буткемпах IT Center: 15 студентов Foundation (основы программирования) и 25 студентов Python Backend (Django, REST API, Git и деплой) через еженедельные code review.",
@@ -431,7 +431,7 @@ PORTFOLIO_DATA = {
                 "is_live": True,
                 "description": (
                     "Oddiy qog‘oz va PDF IELTS/CEFR testlarini jonli online brauzer imtihoniga aylantiruvchi "
-                    "PDF-to-web platforma. Bir vaqtda 30+ o‘quvchi taymer bilan imtihon topshiradi, o‘qituvchi "
+                    "PDF-to-web platforma. Bir vaqtda 100+ o‘quvchi taymer bilan imtihon topshiradi, o‘qituvchi "
                     "Control Room’dan kuzatadi, AI (Claude va Gemini) Writing’ni tez tekshiradi (266 ta autotest)."
                 ),
                 "primary_url": "https://wunderkindlc.uz",
@@ -534,7 +534,7 @@ PORTFOLIO_DATA = {
                 "location": "Toshkent / Farg‘ona",
                 "dates": "Apr 2026 — hozir",
                 "bullets": [
-                    "wunderkindlc.uz — qog‘oz/PDF IELTS va CEFR testlarini bir vaqtda 30+ o‘quvchi topshiradigan jonli online brauzer imtihoniga aylantiruvchi PDF-to-web platformani yaratdim va yuritaman (Django, PostgreSQL, AI Writing, 266 test).",
+                    "wunderkindlc.uz — qog‘oz/PDF IELTS va CEFR testlarini bir vaqtda 100+ o‘quvchi topshiradigan jonli online brauzer imtihoniga aylantiruvchi PDF-to-web platformani yaratdim va yuritaman (Django, PostgreSQL, AI Writing, 266 test).",
                     "AWS va yaqinda Azure’da Linux serverlar, domen, DNS, firewall va HTTPS (Caddy) ni Terraform, Docker hamda GitHub Actions orqali bitta git push’da deploy bo‘ladigan qilib avtomatlashtirdim.",
                     "5 ta maktab filialida qo‘lda ariza yig‘ish va qog‘oz test tekshirishni avtomatlashtirdim: Telegram HR ilovasi (Excel export) va avtomatik PDF reyting chiqaruvchi test checker bot qildim.",
                     "IT Center bootcamp’larida jami 40 nafar boshlovchini noldan o‘qitdim: 15 nafar Foundation (dasturlash asoslari) va 25 nafar Python Backend (Django, API, Git va deploy) o‘quvchilari.",
